@@ -145,3 +145,10 @@ server {
 <p>
 <img src="screenshots/odoo-18-product-form.png" width="100%">
 </p>
+
+## Odock lab validation
+
+This repository is built and deployed by the Odock control plane lab
+environment. The 2026-12-08 validation cycle built this commit through
+the Odock builder and deployed it to the lab staging and production
+environments.
