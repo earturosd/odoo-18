@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="probe_record_seed" model="odock.lab.probe.record">
+    <field name="name">lab-seed-0333</field>
+    <field name="note">Created by the 18.0.1.1.0 data file during module install.</field>
+  </record>
+</odoo>
