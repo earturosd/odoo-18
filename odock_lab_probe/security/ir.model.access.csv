@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_odock_lab_probe_record_user,odock.lab.probe.record user,model_odock_lab_probe_record,base.group_user,1,1,1,1
+access_odock_lab_probe_move_user,odock.lab.probe.move user,model_odock_lab_probe_move,base.group_user,1,1,1,1

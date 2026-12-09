@@ -7,3 +7,6 @@ class OdockLabProbeRecord(models.Model):
 
     name = fields.Char(required=True)
     note = fields.Text()
+    # 0350: campos de negocio añadidos en 18.0.2.0.0 (backfill en la migración).
+    amount = fields.Float(string="Amount", default=0.0)
+    quantity = fields.Integer(string="Quantity", default=0)

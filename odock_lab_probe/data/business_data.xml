@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- 0350: datos de negocio realistas de laboratorio (catálogo, usuarios, movimientos). -->
+  <record id="product_teclado_mecanico" model="product.template">
+    <field name="name">Teclado mecánico (lab)</field>
+    <field name="list_price">89.90</field>
+    <field name="type">consu</field>
+  </record>
+  <record id="product_monitor_27" model="product.template">
+    <field name="name">Monitor 27 pulgadas (lab)</field>
+    <field name="list_price">219.00</field>
+    <field name="type">consu</field>
+  </record>
+  <record id="product_silla_ergonomica" model="product.template">
+    <field name="name">Silla ergonómica (lab)</field>
+    <field name="list_price">149.50</field>
+    <field name="type">consu</field>
+  </record>
+  <record id="product_hub_usb" model="product.template">
+    <field name="name">Hub USB-C (lab)</field>
+    <field name="list_price">39.99</field>
+    <field name="type">consu</field>
+  </record>
+
+  <record id="user_lab_almacen" model="res.users">
+    <field name="name">Lab Almacén</field>
+    <field name="login">lab-almacen</field>
+    <field name="password">lab1234</field>
+    <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+  </record>
+  <record id="user_lab_compras" model="res.users">
+    <field name="name">Lab Compras</field>
+    <field name="login">lab-compras</field>
+    <field name="password">lab1234</field>
+    <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+  </record>
+
+  <record id="move_teclados_in" model="odock.lab.probe.move">
+    <field name="name">Entrada teclados (lab)</field>
+    <field name="product_id" ref="product_teclado_mecanico"/>
+    <field name="quantity">25</field>
+    <field name="kind">in</field>
+  </record>
+  <record id="move_monitores_in" model="odock.lab.probe.move">
+    <field name="name">Entrada monitores (lab)</field>
+    <field name="product_id" ref="product_monitor_27"/>
+    <field name="quantity">10</field>
+    <field name="kind">in</field>
+  </record>
+  <record id="move_sillas_out" model="odock.lab.probe.move">
+    <field name="name">Salida sillas (lab)</field>
+    <field name="product_id" ref="product_silla_ergonomica"/>
+    <field name="quantity">3</field>
+    <field name="kind">out</field>
+  </record>
+  <record id="move_hub_out" model="odock.lab.probe.move">
+    <field name="name">Salida hub USB (lab)</field>
+    <field name="product_id" ref="product_hub_usb"/>
+    <field name="quantity">7</field>
+    <field name="kind">out</field>
+  </record>
+</odoo>
