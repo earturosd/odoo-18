@@ -4,11 +4,12 @@ from odoo import SUPERUSER_ID
 from odoo.api import Environment
 
 
-def migrate(env_or_cr, version):
-    if hasattr(env_or_cr, "cr"):
-        env = env_or_cr
+def migrate(cr, version):
+    # Odoo 18 exige la firma (cr, version); se acepta también un entorno.
+    if hasattr(cr, "cr"):
+        env = cr
     else:
-        env = Environment(env_or_cr, SUPERUSER_ID, {})
+        env = Environment(cr, SUPERUSER_ID, {})
     records = env["odock.lab.probe.record"]
     existing = records.search([("name", "=", "lab-migrated-0333")])
     if not existing:
