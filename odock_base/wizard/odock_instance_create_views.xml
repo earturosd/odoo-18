@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="odock_instance_create_view_form" model="ir.ui.view">
+        <field name="name">odock.instance.create.form</field>
+        <field name="model">odock.instance.create</field>
+        <field name="arch" type="xml">
+            <form string="New instance">
+                <field name="available_preset_ids" invisible="1"/>
+                <field name="free_form" invisible="1"/>
+                <div class="alert alert-info mb-3" role="status" invisible="not policy_html or not free_form">
+                    <field name="policy_html" readonly="1" nolabel="1"/>
+                </div>
+                <group invisible="not available_preset_ids">
+                    <field name="preset_id" options="{'no_create': True, 'no_open': True}"
+                           required="available_preset_ids and not free_form"/>
+                    <field name="instance_name" placeholder="sales-demo" invisible="free_form"/>
+                </group>
+                <group invisible="not free_form">
+                    <field name="server_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="instance_name" placeholder="sales-demo"/>
+                    <field name="lifetime_days"/>
+                </group>
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <footer>
+                    <button name="action_create" type="object" string="Create" class="btn-primary" data-hotkey="q"/>
+                    <button special="cancel" string="Cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odock_instance_create" model="ir.actions.act_window">
+        <field name="name">New instance</field>
+        <field name="res_model">odock.instance.create</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

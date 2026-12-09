@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <!-- The text of "Send demo link": the instance's name and link only, never a password. Administrators may change it. -->
+    <data noupdate="1">
+        <record id="mail_template_demo_link" model="mail.template">
+            <field name="name">Odock: demo link</field>
+            <field name="model_id" ref="model_odock_instance"/>
+            <field name="subject">Your Odoo demo is ready</field>
+            <field name="body_html" type="html">
+<div>
+    <p>Hello,</p>
+    <p>Your Odoo demo <strong t-out="object.name or ''">sales-demo</strong> is ready. Open it here:</p>
+    <p><a t-att-href="object.url" t-out="object.url or ''">https://sales-demo.example.com</a></p>
+    <p t-if="object.lifetime_days">It stays available for <t t-out="object.lifetime_days or ''">14</t> days.</p>
+    <p>Kind regards,<br/><t t-out="user.name or ''">Your salesperson</t></p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

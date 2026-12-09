@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="odock_preset_view_list" model="ir.ui.view">
+        <field name="name">odock.preset.list</field>
+        <field name="model">odock.preset</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="app"/>
+                <field name="lifetime_days"/>
+                <field name="server_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="odock_preset_view_form" model="ir.ui.view">
+        <field name="name">odock.preset.form</field>
+        <field name="model">odock.preset</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Sales demo"/></h1></div>
+                    <group>
+                        <group string="Where it is offered" name="offered">
+                            <field name="app"/>
+                            <field name="allow_changes"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="What is created">
+                            <field name="server_id" options="{'no_create': True}"/>
+                            <field name="instance_name" placeholder="sales-demo"/>
+                            <field name="lifetime_days"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Users pick a preset and click Create. The server record's rules still apply:
+                        lifetimes and per-person limits are checked again on Create.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odock_preset" model="ir.actions.act_window">
+        <field name="name">Presets</field>
+        <field name="res_model">odock.preset</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No presets yet</p>
+            <p>A preset is a ready-made instance: users pick it and click Create. Without presets, users fill in the New instance form themselves.</p>
+        </field>
+    </record>
+</odoo>

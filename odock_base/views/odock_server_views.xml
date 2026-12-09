@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="odock_server_view_list" model="ir.ui.view">
+        <field name="name">odock.server.list</field>
+        <field name="model">odock.server</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="url" widget="url"/>
+                <field name="instance_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="odock_server_view_form" model="ir.ui.view">
+        <field name="name">odock.server.form</field>
+        <field name="model">odock.server</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_test_connection" type="object" string="Test connection" class="btn-primary"/>
+                    <button name="action_sync" type="object" string="Read instances now"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_instances" type="object" class="oe_stat_button" icon="deployed_code">
+                            <field name="instance_count" widget="statinfo" string="Instances"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="Our Odock server"/></h1></div>
+                    <group>
+                        <group string="Connection">
+                            <field name="url" placeholder="https://panel.example.com"/>
+                            <field name="token" password="True"/>
+                            <field name="project_id" placeholder="Odock project UUID"/>
+                            <field name="branch_id" placeholder="Odock branch UUID"/>
+                            <field name="odoo_version" placeholder="18.0"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Lifetime and limits">
+                            <field name="default_lifetime_days"/>
+                            <field name="max_lifetime_days"/>
+                            <field name="max_instances_per_user"/>
+                            <field name="pause_after_idle_hours"/>
+                            <field name="backup_interval_hours"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Create the API token in the Odock dashboard (organization settings, API tokens),
+                        scoped to this organization with the <b>write</b> scope. New instances are
+                        created in the project and branch above, as dev environments.
+                        <b>Test connection</b> checks that Odock answers and counts its environments.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_odock_server" model="ir.actions.act_window">
+        <field name="name">Odock servers</field>
+        <field name="res_model">odock.server</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

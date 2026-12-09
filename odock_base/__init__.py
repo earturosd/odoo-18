@@ -1,0 +1,4 @@
+# Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details.
+"""Odock Instance Manager (odock_base): panels, instances, the create wizard and the mixin."""
+
+from . import models, wizard

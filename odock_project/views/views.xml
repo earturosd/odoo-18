@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="view_form_odock" model="ir.ui.view">
+        <field name="name">project.task.form.odock</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_odock_create_instance" type="object" string="Test instance"
+                        groups="odock_base.group_odock_user"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_odock_view_instances" type="object" class="oe_stat_button" icon="deployed_code"
+                        groups="odock_base.group_odock_user" invisible="odock_instance_count == 0">
+                    <field name="odock_instance_count" widget="statinfo" string="Instances"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="odock_preset_view_form" model="ir.ui.view">
+        <field name="name">odock.preset.form.odock_project</field>
+        <field name="model">odock.preset</field>
+        <field name="inherit_id" ref="odock_base.odock_preset_view_form"/>
+        <field name="arch" type="xml">
+            <field name="app" position="after">
+                <field name="project_ids" widget="many2many_tags" invisible="app != 'project.task'"/>
+            </field>
+        </field>
+    </record>
+</odoo>

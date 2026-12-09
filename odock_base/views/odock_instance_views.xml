@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <record id="odock_instance_view_list" model="ir.ui.view">
+        <field name="name">odock.instance.list</field>
+        <field name="model">odock.instance</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="status in ('deleted', 'stopped')">
+                <field name="name"/>
+                <field name="status" widget="badge" decoration-success="status == 'online'"
+                       decoration-info="status in ('creating', 'starting')" decoration-warning="status == 'paused'"/>
+                <field name="odoo_version"/>
+                <field name="url" widget="url" optional="show"/>
+                <field name="stage" optional="hide"/>
+                <field name="lifetime_days" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="server_id" optional="hide" groups="odock_base.group_odock_team_lead"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="odock_instance_view_form" model="ir.ui.view">
+        <field name="name">odock.instance.form</field>
+        <field name="model">odock.instance</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_open" type="object" string="Open" class="btn-primary" icon="fa-external-link"
+                            invisible="not url or status not in ('online', 'paused')"/>
+                    <button name="action_send_link" type="object" string="Send demo link" icon="fa-envelope"
+                            invisible="not url or not res_model or status not in ('online', 'paused')"/>
+                    <button name="action_start" type="object" string="Start" invisible="status not in ('paused', 'stopped')"/>
+                    <button name="action_backup" type="object" string="Back up" groups="odock_base.group_odock_team_lead"
+                            invisible="status not in ('online', 'paused')"/>
+                    <button name="action_delete" type="object" string="Delete" groups="odock_base.group_odock_manager"
+                            invisible="status in ('creating', 'deleted') or stage == 'production'"
+                            confirm="Delete this instance? Odock destroys its runtime; the latest backup stays on the agent."/>
+                    <field name="status" widget="statusbar" statusbar_visible="creating,online,paused"/>
+                </header>
+                <div class="alert alert-info mb-0" role="status" invisible="not status_note">
+                    <field name="status_note" readonly="1" class="d-inline"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_record" type="object" class="oe_stat_button" icon="fa-link"
+                                invisible="not res_model" string="Linked record"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <field name="url" widget="url"/>
+                    </div>
+                    <group>
+                        <group string="Odoo">
+                            <field name="odoo_version"/>
+                            <field name="env_id" groups="odock_base.group_odock_team_lead"/>
+                            <field name="odock_created_at"/>
+                        </group>
+                        <group string="Lifecycle">
+                            <field name="stage"/>
+                            <field name="lifetime_days"/>
+                            <field name="expires_at" invisible="not expires_at"/>
+                            <field name="expired_at" invisible="not expired_at"/>
+                            <field name="user_id"/>
+                            <field name="server_id" groups="odock_base.group_odock_team_lead"/>
+                            <field name="res_model" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="odock_instance_view_search" model="ir.ui.view">
+        <field name="name">odock.instance.search</field>
+        <field name="model">odock.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="mine" string="Mine" domain="[('user_id', '=', uid)]"/>
+                <filter name="active_instances" string="Not deleted" domain="[('status', '!=', 'deleted')]"/>
+                <separator/>
+                <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                <filter name="group_stage" string="Stage" context="{'group_by': 'stage'}"/>
+                <filter name="group_version" string="Odoo version" context="{'group_by': 'odoo_version'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_odock_instance_mine" model="ir.actions.act_window">
+        <field name="name">My instances</field>
+        <field name="res_model">odock.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="context">{'search_default_active_instances': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No instances yet</p>
+            <p>Create one from an opportunity, a task or a ticket, or click <b>New instance</b>.</p>
+        </field>
+    </record>
+
+    <record id="action_odock_instance" model="ir.actions.act_window">
+        <field name="name">Instances</field>
+        <field name="res_model">odock.instance</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_instances': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No instances yet</p>
+            <p>Click <b>New instance</b> to create one on your Odock panel.</p>
+        </field>
+    </record>
+</odoo>

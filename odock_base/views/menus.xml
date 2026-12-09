@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of Odock. Proprietary: see the LICENSE file for full copyright and licensing details. -->
+<odoo>
+    <menuitem id="menu_odock_root" name="Odock" web_icon="odock_base,static/description/icon.png"
+              groups="odock_base.group_odock_user" sequence="80"/>
+    <menuitem id="menu_odock_my_instances" name="My instances" parent="menu_odock_root" action="action_odock_instance_mine" sequence="5"/>
+    <menuitem id="menu_odock_instances" name="All instances" parent="menu_odock_root" action="action_odock_instance"
+              groups="odock_base.group_odock_team_lead" sequence="10"/>
+    <menuitem id="menu_odock_new_instance" name="New instance" parent="menu_odock_root" action="action_odock_instance_create" sequence="20"/>
+    <menuitem id="menu_odock_config" name="Configuration" parent="menu_odock_root" groups="odock_base.group_odock_manager" sequence="90"/>
+    <menuitem id="menu_odock_servers" name="Panels" parent="menu_odock_config" action="action_odock_server" sequence="10"/>
+    <menuitem id="menu_odock_presets" name="Presets" parent="menu_odock_config" action="action_odock_preset" sequence="20"/>
+</odoo>

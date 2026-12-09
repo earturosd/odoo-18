@@ -1,0 +1,9 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_odock_server_user,Odock panels: users read,model_odock_server,odock_base.group_odock_user,1,0,0,0
+access_odock_server_manager,Odock panels: administrators,model_odock_server,odock_base.group_odock_manager,1,1,1,1
+access_odock_preset_user,Odock presets: users read,model_odock_preset,odock_base.group_odock_user,1,0,0,0
+access_odock_preset_manager,Odock presets: administrators,model_odock_preset,odock_base.group_odock_manager,1,1,1,1
+access_odock_instance_user,Odock instances: users read their own and those of records they may read (the module writes them),model_odock_instance,odock_base.group_odock_user,1,0,0,0
+access_odock_instance_team_lead,Odock instances: team leads also read those of their teams,model_odock_instance,odock_base.group_odock_team_lead,1,0,0,0
+access_odock_instance_manager,Odock instances: administrators,model_odock_instance,odock_base.group_odock_manager,1,1,1,1
+access_odock_instance_create_user,Odock new instance wizard,model_odock_instance_create,odock_base.group_odock_user,1,1,1,1
