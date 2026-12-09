@@ -5,3 +5,4 @@ from . import models, wizard
 
 # smoke 0363: cambio minusculo para deteccion de modulo
 # smoke 0363 v2
+# smoke 0363 v3
